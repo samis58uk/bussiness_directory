@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+
+<title>{{ company.name }}</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+    background-color:#0b0b0f;
+    color:white;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+
+.navbar-custom{
+    background:#0A2342;
+}
+
+.company-card{
+    background:#17181d;
+    border-radius:25px;
+    padding:30px;
+}
+
+.info-box{
+    background:#1d1e24;
+    border-radius:15px;
+    padding:15px;
+    margin-bottom:15px;
+}
+
+.form-control{
+    background:#1d1e24;
+    color:white;
+    border:none;
+    border-radius:15px;
+}
+
+.form-control::placeholder{
+    color:#bdbdbd;
+}
+
+.btn-custom{
+    background:#A1274A;
+    color:white;
+    border:none;
+    border-radius:15px;
+}
+
+.btn-custom:hover{
+    background:#B52D54;
+    color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+
+<div class="container">
+
+<a class="navbar-brand" href="/">
+<img src="/static/images/logo.png" height="50">
+InforCity
+</a>
+
+</div>
+
+</nav>
+
+<div class="container mt-5">
+
+<div class="company-card">
+
+{% if company.image %}
+
+<img
+src="{{ company.image.url }}"
+class="img-fluid rounded mb-4">
+
+{% endif %}
+
+<h1>{{ company.name }}</h1>
+
+<br>
+
+<div class="info-box">
+<b>City:</b> {{ company.city }}
+</div>
+
+<div class="info-box">
+<b>Address:</b> {{ company.address }}
+</div>
+
+<div class="info-box">
+<b>Phone:</b> {{ company.phone }}
+</div>
+
+<div class="info-box">
+<b>Description:</b><br><br>
+{{ company.description }}
+</div>
+
+<a href="/" class="btn btn-custom">
+Back to Home
+</a>
+
+<hr>
+
+<h3>Contact Company</h3>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<input
+type="text"
+name="name"
+class="form-control mb-3"
+placeholder="Your Name">
+
+<input
+type="email"
+name="email"
+class="form-control mb-3"
+placeholder="Your Email">
+
+<textarea
+name="message"
+class="form-control mb-3"
+rows="5"
+placeholder="Write your message"></textarea>
+
+<button
+class="btn btn-custom">
+Send Inquiry </button>
+
+</form>
+
+</div>
+
+</div>
+
+</body>
+</html>

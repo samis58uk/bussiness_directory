@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+
+<title>Login - InforCity</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+    background-color:#0b0b0f;
+    color:white;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+
+.navbar-custom{
+    background:#0A2342;
+}
+
+.login-box{
+    background:#17181d;
+    max-width:500px;
+    margin:auto;
+    margin-top:80px;
+    padding:40px;
+    border-radius:25px;
+}
+
+.form-control{
+    background:#1d1e24;
+    color:white;
+    border:none;
+    border-radius:15px;
+}
+
+.form-control::placeholder{
+    color:#bdbdbd;
+}
+
+.btn-custom{
+    background:#A1274A;
+    color:white;
+    border:none;
+    border-radius:15px;
+}
+
+.btn-custom:hover{
+    background:#B52D54;
+    color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+
+<div class="container">
+
+<a class="navbar-brand" href="/">
+<img src="/static/images/logo.png" height="50">
+InforCity
+</a>
+
+</div>
+
+</nav>
+
+<div class="login-box">
+
+<h1 class="text-center mb-4">
+Login
+</h1>
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-success">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+{% if error %}
+<div class="alert alert-danger">
+{{ error }}
+</div>
+{% endif %}
+
+<form method="POST">
+
+{% csrf_token %}
+
+<input
+type="email"
+name="email"
+class="form-control mb-3"
+placeholder="Email">
+
+<input
+type="password"
+name="password"
+class="form-control mb-3"
+placeholder="Password">
+
+<button
+type="submit"
+class="btn btn-custom w-100">
+
+Login
+
+</button>
+
+</form>
+
+<br>
+
+<div class="text-center">
+
+<a
+href="/register"
+style="color:white;">
+
+Create New Account
+
+</a>
+
+</div>
+
+</div>
+
+</body>
+</html>
